@@ -60,3 +60,6 @@ node_modules/
 
 ## Local list of Discord application IDs (personal; not for the repo)
 discord_app_ids.txt
+
+# Local development notes, kept on this machine only
+/CLAUDE.md

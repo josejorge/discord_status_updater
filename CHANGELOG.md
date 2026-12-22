@@ -4,8 +4,8 @@ Description: Release history of Discord Status Updater (Keep a Changelog format)
 Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-06-01
-Last edit date: 2026-10-09
-Version: 1.3.0
+Last edit date: 2026-12-22
+Version: 1.4.0
 -->
 
 # Changelog
@@ -13,6 +13,11 @@ Version: 1.3.0
 All notable changes to this project will be documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+## [Unreleased]
+
+### Changed
+- Internal development notes are no longer part of the public repository.
 
 ## [2.0.1] — 2026-10-09
 
