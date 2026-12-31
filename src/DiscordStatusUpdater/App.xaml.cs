@@ -3,8 +3,8 @@
 // Author: Jose-Jorge HERNANDEZ
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-06-01
-// Last edit date: 2026-10-09
-// Version: 1.1.0
+// Last edit date: 2026-12-31
+// Version: 1.2.0
 
 using System.Windows;
 using DiscordStatusUpdater.Services;
@@ -78,13 +78,13 @@ public partial class App : Application
                 vm.ClearActivityCommand.Execute(null);
         });
 
-        // Start minimized if the user requested it
+        // "Start minimized to the system tray": never show the window at all. Showing it minimized does not
+        // work, because the StateChanged-based hide in MainWindow leaves it on the taskbar at launch.
+        // The view model (and so auto-detect) already runs: it is created with the window, not when shown.
+        // The tray icon's double-click / "Open" shows the window for the first time when it is needed.
         var vm2 = (MainViewModel)window.DataContext;
-        if (vm2.StartMinimized)
-            window.WindowState = WindowState.Minimized;
-
-        window.Show();
-        // If Minimized + MinimizeToTray, OnStateChanged in MainWindow will hide to tray
+        if (!vm2.StartMinimized)
+            window.Show();
     }
 
     protected override void OnExit(ExitEventArgs e)

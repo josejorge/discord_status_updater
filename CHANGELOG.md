@@ -4,8 +4,8 @@ Description: Release history of Discord Status Updater (Keep a Changelog format)
 Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-06-01
-Last edit date: 2026-12-22
-Version: 1.4.0
+Last edit date: 2026-12-31
+Version: 1.5.0
 -->
 
 # Changelog
@@ -15,6 +15,11 @@ All notable changes to this project will be documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [2.0.2] — 2026-12-31
+
+### Fixed
+- **Start minimized to the system tray** now really starts in the tray: the window is no longer created on screen or left on the taskbar at launch (for example when opening with Windows)
 
 ### Changed
 - Internal development notes are no longer part of the public repository.

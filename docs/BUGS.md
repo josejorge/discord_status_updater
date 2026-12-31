@@ -4,8 +4,8 @@ Description: Authoritative log of gotchas (internal bugs and external surprises)
 Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-10-09
-Last edit date: 2026-10-09
-Version: 1.0.0
+Last edit date: 2026-12-31
+Version: 1.0.1
 -->
 
 # Bugs & Gotchas
@@ -23,3 +23,5 @@ Format: `[Internal|External] **Title** — Symptom. Root cause. Fix/workaround. 
 [Internal] **File names containing " - " are split into extra title segments** — Symptom: `My Project - notes.txt - Notepad` yields `{file}` = "My Project". Root cause: editors use " - " both inside names and as the segment separator, so the split is ambiguous. Workaround: use `{title}` in presets for such apps; documented as a known limit. File: `src/DiscordStatusUpdater/Services/TitleParser.cs`.
 
 [External] **Wave Terminal exposes no window title** — Symptom: `{title}`, `{file}` and `{workspace}` are empty for Wave Terminal (observed 2026-10-09). Root cause: none of its `Wave.exe` processes report a `MainWindowTitle`. Workaround: the shipped Wave preset uses fixed text only. File: `src/DiscordStatusUpdater/Resources/Presets/default_presets.json`.
+
+[Internal] **"Start minimized" left the window on the taskbar** — Symptom: with *Start minimized to the system tray* on, launching the app (e.g. with Windows) still produced a window instead of only the tray icon. Root cause: `App.OnStartup` set `WindowState = Minimized` and called `Show()`, relying on `MainWindow.OnStateChanged` to hide it, which does not leave it hidden during the first show. Fix: do not call `Show()` when `StartMinimized` is on; the tray icon shows the window on demand. File: `src/DiscordStatusUpdater/App.xaml.cs`.
