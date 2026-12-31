@@ -3,8 +3,8 @@
 // Author: Jose-Jorge HERNANDEZ
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-06-01
-// Last edit date: 2026-10-09
-// Version: 2.0.0
+// Last edit date: 2026-12-31
+// Version: 2.1.0
 
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -274,6 +274,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged, IDisposable
         // Sync tray settings (use registry as source-of-truth for OpenWithWindows)
         _minimizeToTray = settings.MinimizeToTray;
         _startMinimized = settings.StartMinimized;
+        RepairOpenWithWindows();
         _openWithWindows = IsOpenWithWindowsEnabled();
 
         foreach (var preset in _settingsService.LoadPresets())
@@ -492,6 +493,19 @@ public sealed partial class MainViewModel : INotifyPropertyChanged, IDisposable
             {
                 key.DeleteValue("DiscordStatusUpdater", throwOnMissingValue: false);
             }
+        }
+        catch { /* best effort */ }
+    }
+
+    /// <summary>Re-points the Run entry at this exe when the app was moved (see AutoStartPath.NeedsRepair).</summary>
+    private static void RepairOpenWithWindows()
+    {
+        try
+        {
+            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(
+                @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run");
+            if (AutoStartPath.NeedsRepair(key?.GetValue("DiscordStatusUpdater") as string))
+                ApplyOpenWithWindows(true);
         }
         catch { /* best effort */ }
     }

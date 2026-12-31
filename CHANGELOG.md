@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-06-01
 Last edit date: 2026-12-31
-Version: 1.5.0
+Version: 1.6.0
 -->
 
 # Changelog
@@ -15,6 +15,11 @@ All notable changes to this project will be documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [2.1.0] — 2026-12-31
+
+### Added
+- **Open with Windows survives moving the app**: at startup, if the registered exe no longer exists, the startup entry is updated to the current location. An entry whose exe still exists is never changed
 
 ## [2.0.2] — 2026-12-31
 

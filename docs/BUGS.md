@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-10-09
 Last edit date: 2026-12-31
-Version: 1.0.1
+Version: 1.0.2
 -->
 
 # Bugs & Gotchas
@@ -25,3 +25,5 @@ Format: `[Internal|External] **Title** — Symptom. Root cause. Fix/workaround. 
 [External] **Wave Terminal exposes no window title** — Symptom: `{title}`, `{file}` and `{workspace}` are empty for Wave Terminal (observed 2026-10-09). Root cause: none of its `Wave.exe` processes report a `MainWindowTitle`. Workaround: the shipped Wave preset uses fixed text only. File: `src/DiscordStatusUpdater/Resources/Presets/default_presets.json`.
 
 [Internal] **"Start minimized" left the window on the taskbar** — Symptom: with *Start minimized to the system tray* on, launching the app (e.g. with Windows) still produced a window instead of only the tray icon. Root cause: `App.OnStartup` set `WindowState = Minimized` and called `Show()`, relying on `MainWindow.OnStateChanged` to hide it, which does not leave it hidden during the first show. Fix: do not call `Show()` when `StartMinimized` is on; the tray icon shows the window on demand. File: `src/DiscordStatusUpdater/App.xaml.cs`.
+
+[Internal] **Moving the app broke "Open with Windows" silently** — Symptom: after moving the exe, Windows no longer launched it, while the setting still showed as on. Root cause: the path was written only when the setting was toggled, and loading only checked that the entry existed. Fix: re-point the entry at startup when its exe is missing. File: `src/DiscordStatusUpdater/Services/AutoStartPath.cs`.
